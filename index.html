@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>巨人抽獎</title>
+<style>
+body { margin:0; background:black; color:white; text-align:center; font-family:Arial;}
+#startScreen img { width:95%; max-width:600px; border-radius:10px;}
+#videoScreen, #resultScreen { display:none;}
+video { width:100%;}
+#result { font-size:36px; margin-top:20px; color:gold;}
+button { margin-top:20px; font-size:20px; padding:10px 20px;}
+</style>
+</head>
+<body>
+
+<div id="startScreen">
+<h2>點擊畫面開始抽獎</h2>
+<img src="titan.jpg" id="startBtn">
+</div>
+
+<div id="videoScreen">
+<video id="video" playsinline></video>
+</div>
+
+<div id="resultScreen">
+<div id="result"></div>
+<button onclick="restart()">再抽一次</button>
+</div>
+
+<script>
+const rewards = [
+{name:"謝謝惠顧", weight:19},
+{name:"再來一次", weight:18},
+{name:"9.5折", weight:17},
+{name:"9折", weight:15},
+{name:"8.5折", weight:10},
+{name:"8折", weight:10},
+{name:"7.5折", weight:7},
+{name:"多送一包", weight:6}
+];
+
+function draw(){
+let total = rewards.reduce((a,b)=>a+b.weight,0);
+let rand = Math.random()*total;
+for(let r of rewards){
+if(rand < r.weight) return r.name;
+rand -= r.weight;
+}
+}
+
+document.getElementById("startBtn").onclick = () => {
+document.getElementById("startScreen").style.display="none";
+document.getElementById("videoScreen").style.display="block";
+
+let video=document.getElementById("video");
+video.src="video.mp4";
+video.play();
+
+video.onended=()=>{showResult();}
+};
+
+function showResult(){
+document.getElementById("videoScreen").style.display="none";
+document.getElementById("resultScreen").style.display="block";
+let result=draw();
+document.getElementById("result").innerText="🎉 "+result+" 🎉";
+}
+
+function restart(){ location.reload(); }
+</script>
+
+</body>
+</html>
